@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Agent | Cheapest Deals</title>
+    <meta name="description" content="Intelligent agent to find the cheapest airline tickets for any destination.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="glass-overlay"></div>
+
+    <main class="container">
+        <header class="hero">
+            <h1><i class="fa-solid fa-plane-up"></i> Live Flight Agent</h1>
+            <p>Your intelligent assistant for fetching the absolute cheapest flights right now.</p>
+        </header>
+
+        <section class="search-panel glass-panel">
+            <div class="trip-type-selector">
+                <button class="type-btn active" data-type="round">Round-trip</button>
+                <button class="type-btn" data-type="one">One-way</button>
+            </div>
+
+            <form id="search-form" class="search-form">
+                <div class="input-group location-group">
+                    <div class="input-field autocomplete-wrapper">
+                        <label for="origin"><i class="fa-solid fa-location-dot"></i> Origin</label>
+                        <input type="text" id="origin" placeholder="City or Airport (e.g. BEG)" autocomplete="off" required>
+                        <div class="autocomplete-list" id="origin-list"></div>
+                    </div>
+                    <button type="button" class="swap-btn" id="swap-btn" aria-label="Swap locations"><i class="fa-solid fa-right-left"></i></button>
+                    <div class="input-field autocomplete-wrapper">
+                        <label for="destination"><i class="fa-solid fa-location-dot"></i> Destination</label>
+                        <input type="text" id="destination" placeholder="Anywhere (Explore mode)" autocomplete="off">
+                        <div class="autocomplete-list" id="destination-list"></div>
+                    </div>
+                </div>
+
+                <div class="input-group date-group">
+                    <div class="input-field">
+                        <label for="depart-date"><i class="fa-regular fa-calendar-days"></i> Depart</label>
+                        <input type="date" id="depart-date" required>
+                    </div>
+                    <div class="input-field" id="return-date-container">
+                        <label for="return-date"><i class="fa-regular fa-calendar-days"></i> Return</label>
+                        <input type="date" id="return-date" required>
+                    </div>
+                </div>
+
+                <div class="input-group details-group">
+                    <div class="input-field">
+                        <label for="passengers"><i class="fa-solid fa-user-group"></i> Passengers</label>
+                        <select id="passengers">
+                            <option value="1">1 Adult</option>
+                            <option value="2">2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4 Adults</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="search-action-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Live Flights
+                </button>
+            </form>
+        </section>
+
+        <section id="results-panel" class="results-panel hidden">
+            <h2 class="results-title">Search Results</h2>
+            <p class="results-subtitle" id="results-meta">Comparing prices for <span>BEG</span> <i class="fa-solid fa-arrow-right"></i> <span>Anywhere</span></p>
+            
+            <div class="providers-grid flight-list" id="providers-container">
+                <!-- Flight rows will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
